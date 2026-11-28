@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#090d13">
+  <meta name="description" content="REDLINE: MARS — outrun the unknown on the red planet.">
+  <title>REDLINE: MARS — The Last Run</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700;800;900&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="./style.css">
+</head>
+<body>
+  <main class="game-shell">
+    <canvas id="game" aria-label="Mars escape game. Use arrow keys or WASD to move, space to jump, and shift to boost."></canvas>
+    <div class="vignette"></div>
+    <header class="topbar">
+      <a class="brand" href="#" aria-label="Redline Mars home"><span class="brand-mark">R</span><span>REDLINE<span class="brand-sub"> / MARS</span></span></a>
+      <div class="mission-tag"><span class="live-dot"></span> LIVE TRANSMISSION <span class="tag-divider">/</span> SECTOR 07</div>
+      <div class="top-actions">
+        <button class="icon-btn" id="soundBtn" aria-label="Toggle sound" title="Toggle sound">♫</button>
+        <button class="icon-btn" id="pauseBtn" aria-label="Pause game" title="Pause">Ⅱ</button>
+      </div>
+    </header>
+
+    <section class="hud" aria-label="Mission status">
+      <div class="hud-left">
+        <div class="hud-chip score-chip"><span class="micro-label">MISSION SCORE</span><strong id="score">000000</strong><span class="best">BEST <b id="best">000000</b></span></div>
+        <div class="hud-chip distance-chip"><span class="micro-label">EXTRACTION DISTANCE</span><strong><span id="distance">4,200</span><small> m</small></strong><div class="distance-track"><i id="distanceFill"></i></div></div>
+      </div>
+      <div class="hud-right">
+        <div class="resource"><div class="resource-head"><span>SUIT INTEGRITY</span><b id="healthText">100%</b></div><div class="meter"><i id="healthFill" class="health-fill"></i></div></div>
+        <div class="resource"><div class="resource-head"><span>O₂ RESERVE</span><b id="oxygenText">100%</b></div><div class="meter"><i id="oxygenFill" class="oxygen-fill"></i></div></div>
+      </div>
+    </section>
+
+    <div class="objective"><span class="objective-icon">⌖</span><span id="objectiveText">OBJECTIVE: REACH THE EXTRACTION BEACON</span></div>
+
+    <section class="overlay" id="overlay">
+      <div class="overlay-grid"></div>
+      <div class="overlay-content">
+        <div class="eyebrow"><span class="eyebrow-line"></span> DEEP SPACE RESCUE // 2089</div>
+        <div class="title-lockup"><div class="title-kicker">THE LAST RUN</div><h1>REDLINE<span>:</span><br><em>MARS</em></h1></div>
+        <p class="intro">One astronaut. One way out. Something is moving beneath the dust.</p>
+        <div class="mission-stats">
+          <div><span>MISSION</span><b>ESCAPE PROTOCOL</b></div><div><span>THREAT LEVEL</span><b class="danger">UNKNOWN</b></div><div><span>LOCATION</span><b>VALLES MARINERIS</b></div>
+        </div>
+        <button class="start-btn" id="startBtn"><span>INITIATE RUN</span><b>↗</b></button>
+        <div class="controls-note"><span>← → / A D</span> MOVE <i></i> <span>SPACE / ↑</span> JUMP <i></i> <span>SHIFT</span> BOOST</div>
+        <div class="mobile-note">Touch controls appear during the mission</div>
+      </div>
+      <div class="overlay-footer"><span>ASTRA CORPS // FIELD OPERATIONS</span><span>NO SIGNAL. NO BACKUP. KEEP MOVING.</span></div>
+    </section>
+
+    <section class="end-panel hidden" id="endPanel">
+      <div class="end-kicker" id="endKicker">SIGNAL LOST</div>
+      <h2 id="endTitle">MISSION<br><em>FAILED</em></h2>
+      <p id="endCopy">The red planet keeps its secrets.</p>
+      <div class="final-score"><span>FINAL SCORE</span><strong id="finalScore">000000</strong></div>
+      <button class="start-btn" id="retryBtn"><span>RUN IT BACK</span><b>↻</b></button>
+    </section>
+
+    <nav class="touch-controls" aria-label="Touch movement controls">
+      <div class="touch-cluster"><button data-control="left" aria-label="Move left">←</button><button data-control="right" aria-label="Move right">→</button></div>
+      <div class="touch-cluster"><button data-control="jump" class="jump-btn" aria-label="Jump">JUMP</button><button data-control="boost" class="boost-btn" aria-label="Boost">BOOST</button></div>
+    </nav>
+    <div class="toast" id="toast" role="status"></div>
+    <div class="scanline"></div>
+  </main>
+  <script type="module" src="./game.js"></script>
+</body>
+</html>
